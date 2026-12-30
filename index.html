@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowSpace ✨</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d1c;color:#f4eafa;
+ font-family:Georgia,serif;min-height:100vh;
+}
+header{
+ padding:25px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #332743;
+}
+.logo{font-size:27px;color:#e6c6ff}
+.logo span{color:#d8b66b}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button,.action{
+ background:none;border:0;color:#cbbbd9;cursor:pointer;
+ font-size:14px;padding:9px;
+}
+nav button:hover{color:#e6c6ff}
+main{max-width:1050px;margin:auto;padding:55px 7%}
+h1{font-size:48px;font-weight:normal;margin-bottom:12px}
+h2{font-weight:normal;color:#e6c6ff}
+p{color:#c3b5d0;line-height:1.7}
+.eyebrow{color:#d8b66b;letter-spacing:3px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:30px}
+.card{
+ background:#1c172b;border:1px solid #40314e;
+ border-radius:14px;padding:24px;min-height:150px;
+}
+.card h3{color:#e6c6ff;font-weight:normal}
+.card button,.primary{
+ background:#c6a7dc;color:#20162c;border:0;
+ padding:11px 17px;border-radius:8px;cursor:pointer;
+ margin-top:12px;
+}
+.quote{border-left:2px solid #d8b66b;padding:15px 22px;margin-top:30px}
+.page{display:none}
+.page.active{display:block}
+input{
+ background:#292139;border:1px solid #57436a;
+ border-radius:7px;padding:12px;color:white;
+ margin:8px 5px 8px 0;max-width:100%;
+}
+#timer{font-size:55px;color:#e6c6ff;margin:25px 0}
+footer{text-align:center;color:#897b96;padding:30px;border-top:1px solid #332743}
+@media(max-width:600px){
+ header{align-items:flex-start;gap:15px;flex-direction:column}
+ h1{font-size:36px}
+ nav{gap:5px}
+ main{padding-top:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✧ Glow<span>Space</span></div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('wellness')">Wellness</button>
+  <button onclick="showPage('focus')">Focus</button>
+  <button onclick="showPage('read')">GlowRead</button>
+  <button onclick="showPage('dream')">My Dreams</button>
+ </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="eyebrow">YOUR LITTLE UNIVERSE</div>
+ <h1>Welcome to your space.</h1>
+ <p>A little more peace, a little more purpose, and a little more you.</p>
+ <div class="quote">
+  <h2>A thought for today ✨</h2>
+  <p id="affirmation">You are allowed to grow at your own pace.</p>
+  <button class="action" onclick="newAffirmation()">Another affirmation ↗</button>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>☾ Wellness</h3><p>Pause, breathe and recharge.</p><button onclick="showPage('wellness')">Explore</button></div>
+  <div class="card"><h3>✧ Focus</h3><p>Make room for what matters.</p><button onclick="showPage('focus')">Get focused</button></div>
+  <div class="card"><h3>♧ GlowRead</h3><p>Your own little reading corner.</p><button onclick="showPage('read')">Explore</button></div>
+  <div class="card"><h3>☆ My Dreams</h3><p>Give your dreams a place to grow.</p><button onclick="showPage('dream')">Get started</button></div>
+ </div>
+</section>
+
+<section id="wellness" class="page">
+ <div class="eyebrow">SLOW DOWN</div>
+ <h1>Your wellness corner.</h1>
+ <p>Take a moment to pause and reset.</p>
+ <div class="grid">
+  <div class="card"><h3>☾ Breathe</h3><p>Take a few slow, comfortable breaths. Let your mind settle.</p></div>
+  <div class="card"><h3>♬ Relax</h3><p>Make time for your favourite calming sounds or music.</p></div>
+  <div class="card"><h3>✧ Reflect</h3><p>Write down one thing you're grateful for today.</p></div>
+ </div>
+</section>
+
+<section id="focus" class="page">
+ <div class="eyebrow">YOUR TIME MATTERS</div>
+ <h1>Focus space.</h1>
+ <p>A quiet little corner for your next task.</p>
+ <div class="card">
+  <div id="timer">25:00</div>
+  <button class="primary" onclick="startTimer()">Start</button>
+  <button class="action" onclick="pauseTimer()">Pause</button>
+  <button class="action" onclick="resetTimer()">Reset</button>
+  <p id="timerStatus">Ready when you are.</p>
+ </div>
+</section>
+
+<section id="read" class="page">
+ <div class="eyebrow">TURN THE PAGE</div>
+ <h1>Welcome to GlowRead.</h1>
+ <p>A space for stories, imagination and little adventures.</p>
+ <div class="card">
+  <h3>Currently reading?</h3>
+  <input id="book" placeholder="Enter a book title">
+  <button class="primary" onclick="addBook()">Add book</button>
+  <div id="books"></div>
+ </div>
+</section>
+
+<section id="dream" class="page">
+ <div class="eyebrow">DREAM IT. PLAN IT. GROW.</div>
+ <h1>Manifest My Dream.</h1>
+ <p>Your dreams deserve a space of their own.</p>
+ <div class="card">
+  <h3>Add a dream or goal ☆</h3>
+  <input id="goal" placeholder="Something you want to achieve">
+  <button class="primary" onclick="addGoal()">Add to my list</button>
+  <div id="goals"></div>
+ </div>
+</section>
+</main>
+
+<footer>✧ GlowSpace · A universe of your own ✧</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+const affirmations=[
+ "You are allowed to grow at your own pace.",
+ "Small steps are still progress.",
+ "Your ideas deserve room to bloom.",
+ "You don't have to have everything figured out.",
+ "Make today a little more meaningful."
+];
+function newAffirmation(){
+ document.getElementById('affirmation').textContent=
+ affirmations[Math.floor(Math.random()*affirmations.length)];
+}
+let seconds=1500,interval=null;
+function updateTimer(){
+ document.getElementById('timer').textContent=
+ String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+ String(seconds%60).padStart(2,'0');
+}
+function startTimer(){
+ if(interval)return;
+ document.getElementById('timerStatus').textContent='Focus session in progress.';
+ interval=setInterval(()=>{
+  if(seconds>0){seconds--;updateTimer();}
+  else{pauseTimer();document.getElementById('timerStatus').textContent='Session complete! Take a break.';}
+ },1000);
+}
+function pauseTimer(){
+ clearInterval(interval);interval=null;
+ document.getElementById('timerStatus').textContent='Timer paused.';
+}
+function resetTimer(){
+ pauseTimer();seconds=1500;updateTimer();
+ document.getElementById('timerStatus').textContent='Ready when you are.';
+}
+function addBook(){
+ const input=document.getElementById('book');
+ if(!input.value.trim())return;
+ const item=document.createElement('p');
+ item.textContent='📖 '+input.value;
+ document.getElementById('books').appendChild(item);
+ input.value='';
+}
+function addGoal(){
+ const input=document.getElementById('goal');
+ if(!input.value.trim())return;
+ const item=document.createElement('p');
+ item.textContent='☆ '+input.value;
+ document.getElementById('goals').appendChild(item);
+ input.value='';
+}
+updateTimer();
+</script>
+</body>
+</html>
